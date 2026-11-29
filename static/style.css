@@ -1,0 +1,44 @@
+:root{--ink:#0e2233;--paper:#e9eff4;--panel:#fff;--line:#b4c3d0;--blue:#0b5a8f;--blue-d:#08436b;--l0:#dbeee9;--l1:#f7e4a6;--l2:#f2a65c;--l3:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:1.0625rem/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+main{max-width:68rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:.2em 0 .4em}
+h2{font-size:1.35rem;margin:0 0 .5rem}
+a{color:var(--blue-d)}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.skip{position:absolute;left:-999px;background:#fff;padding:.5rem 1rem}.skip:focus{left:0;top:0;z-index:9}
+.top{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:var(--ink);color:#fff}
+.top a{color:#fff}.brand{font-weight:800;font-size:1.3rem;text-decoration:none;letter-spacing:-.01em}
+.top nav{display:flex;gap:1rem;align-items:center}.inline{display:inline;margin:0}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:.4rem;padding:.6rem 1.1rem;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--blue-d)}.btn.ghost{background:transparent;color:var(--blue-d)}.btn.small{padding:.3rem .8rem;min-height:36px;background:#ffb703;border-color:#ffb703;color:var(--ink)}
+.linkish{background:none;border:0;color:#fff;font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1.2rem;margin:1.2rem 0}
+.auth{max-width:28rem;margin:2rem auto}
+label{display:block;font-weight:600;margin:.8rem 0 .2rem}
+input,select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:2px solid #6d8294;border-radius:.35rem;background:#fff;color:var(--ink)}
+.error{background:#fde8e6;border-left:5px solid var(--l3);padding:.6rem .8rem}
+.flash p{padding:.6rem .8rem;border-left:5px solid var(--blue);background:#dcecf7;margin:.5rem 0}.flash .error{background:#fde8e6;border-color:var(--l3)}
+.hint{font-size:.9rem;color:#33495b;margin:.3rem 0}.alt{margin-top:1rem}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;padding:1.5rem 0}
+.lead{font-size:1.2rem;max-width:36rem}
+.ripple{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ripple span{aspect-ratio:1;background:var(--l0);border-radius:3px;animation:wave 2.4s ease-out 1 both}
+.d0{animation-delay:0s!important}.d1{animation-delay:.2s!important}.d2{animation-delay:.4s!important}.d3{animation-delay:.6s!important}.d4{animation-delay:.8s!important}.d5{animation-delay:1s!important}
+@keyframes wave{0%{background:var(--l0)}30%{background:var(--l3)}60%{background:var(--l2)}100%{background:var(--l1)}}
+.features dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.features dt{font-weight:800}.features dd{margin:0}
+.features div{border-top:4px solid var(--blue);padding-top:.5rem}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem}.jump a{padding:.3rem .7rem;background:var(--panel);border:1px solid var(--line);border-radius:2rem;text-decoration:none}
+.split{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.cell{min-height:56px;border:2px solid var(--line);border-radius:4px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--ink);padding:2px}
+.cell[aria-pressed=true]{border:3px solid var(--ink);box-shadow:0 0 0 2px #ffb703}
+.cell.l0{background:var(--l0)}.cell.l1{background:var(--l1)}.cell.l2{background:var(--l2)}.cell.l3{background:var(--l3);color:#fff}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.4rem;border-bottom:1px solid var(--line)}
+progress{width:100%;height:1rem}
+.score{font-size:2rem;font-weight:800}
+@media(max-width:46rem){.hero,.split{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ripple span{animation:none;background:var(--l1)}}
+.chat{max-height:16rem;overflow:auto;border:1px solid var(--line);border-radius:.4rem;padding:.5rem;margin-bottom:.5rem}
+.chat p{margin:.3rem 0}.chat .me{font-weight:700}.chat .bot{background:#eaf3fa;border-left:4px solid var(--blue);padding:.3rem .6rem}

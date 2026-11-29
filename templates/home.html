@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>One grid. Every response team on the same page.</h1>
+    <p class="lead">CrisisGrid models your city as a grid of zones, shows how a disaster spreads, and tells you where ambulances, food and boats should go first, with the reasons.</p>
+    <p><a class="btn" href="{{ url_for('register') }}">Create a free account</a> <a class="btn ghost" href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+  <div class="ripple" aria-hidden="true">
+    {% for r in range(6) %}{% for c in range(6) %}{% set d = (((r-2)**2 + (c-3)**2)**0.5)|round|int %}<span class="d{{ d }}"></span>{% endfor %}{% endfor %}
+  </div>
+</section>
+<section class="features" aria-labelledby="f">
+  <h2 id="f">What you can do</h2>
+  <dl>
+    <div><dt>Digital city map</dt><dd>Zones with population, elevation, hospitals and shelters.</dd></div>
+    <div><dt>What-if simulator</dt><dd>Test a flood, earthquake or fire before it happens.</dd></div>
+    <div><dt>Butterfly effect engine</dt><dd>See how a power cut reaches water, comms and hospitals.</dd></div>
+    <div><dt>AI decision explainer</dt><dd>Every priority comes with the factors behind it.</dd></div>
+    <div><dt>Resource optimizer</dt><dd>Split limited units fairly across affected zones.</dd></div>
+    <div><dt>Trust engine</dt><dd>Score field reports by source and corroboration.</dd></div>
+    <div><dt>Crisis rehearsal mode</dt><dd>Practise a drill and get a readiness score.</dd></div>
+    <div><dt>Recovery planner</dt><dd>Repairs ordered by what other services depend on.</dd></div>
+  </dl>
+</section>
+{% endblock %}

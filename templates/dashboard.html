@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - CrisisGrid{% endblock %}
+{% block content %}
+<h1>Welcome, {{ session.name }}</h1>
+<nav class="jump" aria-label="Dashboard sections">
+  <a href="#sim">Simulator</a><a href="#cascade">Butterfly effect</a><a href="#plan">Resources</a>
+  <a href="#why">Explainer</a><a href="#trust">Trust</a><a href="#drill">Rehearsal</a><a href="#recovery">Recovery</a><a href="#history">History</a><a href="#chat">Assistant</a>
+</nav>
+<section class="card" id="sim" aria-labelledby="h-sim">
+  <h2 id="h-sim">Digital city map and what-if simulator</h2>
+  <p>Select a zone on the map to set the epicentre, choose a disaster, then run the simulation.</p>
+  <div class="split">
+    <div>
+      <div id="map" class="map" role="group" aria-label="City map, {{ size }} by {{ size }} zones"></div>
+      <p class="hint">H = hospital, S = shelter. Percent = impact after a simulation.</p>
+    </div>
+    <form id="sim-form">
+      <label for="kind">Disaster</label>
+      <select id="kind"><option value="flood">Flood</option><option value="earthquake">Earthquake</option><option value="fire">Fire</option></select>
+      <label for="sev">Severity (1-10)</label>
+      <input id="sev" type="number" min="1" max="10" value="6">
+      <label for="amb">Ambulances</label><input id="amb" type="number" min="0" value="12">
+      <label for="food">Food kits</label><input id="food" type="number" min="0" value="3000">
+      <label for="boats">Boats</label><input id="boats" type="number" min="0" value="8">
+      <p id="epi" class="hint">Epicentre: C3</p>
+      <button class="btn" type="submit">Run simulation</button>
+    </form>
+  </div>
+  <p id="summary" role="status" aria-live="polite"></p>
+</section>
+<section class="card" id="cascade" aria-labelledby="h-c"><h2 id="h-c">Butterfly effect engine</h2><div id="out-cascade" aria-live="polite"><p class="hint">Run a simulation to see how damage spreads.</p></div></section>
+<section class="card" id="plan" aria-labelledby="h-p"><h2 id="h-p">Resource optimizer</h2><div id="out-plan" aria-live="polite"><p class="hint">Run a simulation to get an allocation.</p></div></section>
+<section class="card" id="why" aria-labelledby="h-w"><h2 id="h-w">AI decision explainer</h2><div id="out-why" aria-live="polite"><p class="hint">Run a simulation to see why zones rank highest.</p></div></section>
+<section class="card" id="trust" aria-labelledby="h-t">
+  <h2 id="h-t">Trust engine</h2>
+  <label for="reports">Field reports, one per line as zone,source (citizen, sensor or official)</label>
+  <textarea id="reports" rows="4">B3,citizen
+B3,sensor
+C4,citizen</textarea>
+  <button class="btn" id="trust-btn" type="button">Score reports</button>
+  <div id="out-trust" aria-live="polite"></div>
+</section>
+<section class="card" id="drill" aria-labelledby="h-d">
+  <h2 id="h-d">Crisis rehearsal mode</h2>
+  <p>Practise a drill: assign response teams to the hardest-hit zones, then score your plan.</p>
+  <label for="scenario">Scenario</label>
+  <select id="scenario"><option value="river-surge">River surge (flood)</option><option value="night-quake">Night quake (earthquake)</option></select>
+  <button class="btn" id="drill-btn" type="button">Start drill</button>
+  <form id="drill-form" hidden></form>
+  <div id="out-drill" aria-live="polite"></div>
+</section>
+<section class="card" id="recovery" aria-labelledby="h-r"><h2 id="h-r">Recovery planner</h2><div id="out-recovery" aria-live="polite"><p class="hint">Run a simulation to get a repair order.</p></div></section>
+<section class="card" id="history" aria-labelledby="h-h"><h2 id="h-h">Simulation history</h2><div id="out-history" aria-live="polite"></div></section>
+<section class="card" id="chat" aria-labelledby="h-chat">
+  <h2 id="h-chat">AI assistant</h2>
+  <p class="hint">Answers use your current simulator settings. Try: "Which zone needs help first?" or "Hospitals ka kya hoga?"</p>
+  <div id="chat-log" class="chat" role="log" aria-live="polite" aria-label="Conversation"></div>
+  <form id="chat-form">
+    <label for="chat-q">Your question</label>
+    <input id="chat-q" maxlength="500" autocomplete="off" required>
+    <button class="btn" type="submit">Ask</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% set titles = {'login': 'Log in', 'register': 'Create your account', 'forgot': 'Reset your password', 'reset': 'Choose a new password'} %}
+{% block title %}{{ titles[mode] }} - CrisisGrid{% endblock %}
+{% block content %}
+<section class="card auth">
+  <h1>{{ titles[mode] }}</h1>
+  {% if error %}<p class="error" id="err" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if mode == 'register' %}
+    <label for="name">Full name</label>
+    <input id="name" name="name" autocomplete="name" required value="{{ name or '' }}">
+    {% endif %}
+    {% if mode in ('login', 'register', 'forgot') %}
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required value="{{ email or '' }}">
+    {% endif %}
+    {% if mode != 'forgot' %}
+    <label for="password">{{ 'New password' if mode == 'reset' else 'Password' }}</label>
+    <input id="password" name="password" type="password" required
+           autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}"
+           {% if mode != 'login' %}aria-describedby="hint"{% endif %}>
+    {% if mode != 'login' %}<p class="hint" id="hint">At least 8 characters, with a letter and a number.</p>{% endif %}
+    {% endif %}
+    {% if mode in ('register', 'reset') %}
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+    {% endif %}
+    <button class="btn" type="submit">{{ {'login': 'Log in', 'register': 'Create account', 'forgot': 'Send reset link', 'reset': 'Save new password'}[mode] }}</button>
+  </form>
+  <p class="alt">
+    {% if mode == 'login' %}<a href="{{ url_for('forgot') }}">Forgot your password?</a> &nbsp; <a href="{{ url_for('register') }}">Create an account</a>
+    {% else %}<a href="{{ url_for('login') }}">Back to log in</a>{% endif %}
+  </p>
+  {% if mode == 'login' %}
+  <hr>
+  <h2>Demo access</h2>
+  <form method="post" action="{{ url_for('demo_form') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="token">Demo token</label>
+    <input id="token" name="token" autocomplete="off" required>
+    <button class="btn ghost" type="submit">Open demo dashboard</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
